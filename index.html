@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBEAUTY · Conheça o Gildo · Inauguração 2027</title>
+<meta name="claude:search" content="Página de agendamento de uma campanha de barbearia: apresenta o barbeiro, os três serviços gratuitos e as regras da taxa de reserva. O visitante escolhe serviço, dia e horário numa agenda ao vivo, paga a reserva por Pix e envia o comprovante. Visual escuro e elegante, com dourado.">
+<meta name="description" content="500 vagas para conhecer o trabalho do Gildo na SUBEAUTY, em frente ao Parque Vaca Brava, Goiânia: corte, barba com sobrancelha e higienização capilar.">
+<meta property="og:title" content="SUBEAUTY · Conheça o Gildo">
+<meta property="og:description" content="500 vagas de inauguração 2027. Corte, barba e higienização capilar com visagismo, em frente ao Parque Vaca Brava.">
+
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:image" content="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111111;--card:#171717;--line:rgba(255,255,255,.11);--ink:#f6f4f0;--mut:#a6a39e;--gold:#b5875a;--gold2:#d2a77c;--ok:#e9dccb;--bad:#e08a7a;--r:18px;--sh:0 18px 40px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.25)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6.2vw,64px)}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:22px}
+p{margin:0 0 1em}a{color:var(--gold2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-gold{background:var(--ink);color:#0a0a0a;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(181,135,90,.0)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.6),0 0 0 2px var(--gold)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--gold2);outline-offset:3px}
+.muted{color:var(--mut)}
+.small{font-size:14px}
+.light{--ink:#111111;--mut:#5f5a54;--card:#ffffff;--bg2:#f2efea;--line:rgba(0,0,0,.09);--sh:0 18px 40px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.05);color:var(--ink);padding-block:170px!important;
+  background:linear-gradient(180deg,#121212 0px,#5f5b56 60px,#cfc9c0 130px,#efebe4 220px,#e3ddd3 55%,#efebe4 calc(100% - 220px),#cfc9c0 calc(100% - 130px),#5f5b56 calc(100% - 60px),#121212 100%)!important}
+.light .card .n,.light li::before{color:#8a5f37!important}.light a{color:#8a5f37}.light .tag{color:#8a5f37}
+.dk1{background:radial-gradient(900px 460px at 85% 0%,rgba(255,255,255,.10),transparent 70%),radial-gradient(700px 400px at 0% 100%,rgba(181,135,90,.08),transparent 70%),linear-gradient(180deg,#222 0%,#0f0f0f 70%,#121212 100%)}
+.dk2{background:radial-gradient(800px 520px at 10% 100%,rgba(181,135,90,.12),transparent 65%),radial-gradient(700px 400px at 100% 0%,rgba(255,255,255,.05),transparent 70%),linear-gradient(180deg,#121212 0%,#1e1e1e 55%,#121212 100%)}
+.dk3{background:radial-gradient(900px 500px at 100% 50%,rgba(255,255,255,.06),transparent 70%),linear-gradient(180deg,#121212 0%,#262626 50%,#121212 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;display:block}
+.logo{font:600 22px Fraunces,serif;letter-spacing:.22em}
+.logo small{display:block;font:500 11px Manrope,sans-serif;letter-spacing:.12em;color:var(--mut)}
+.hero{padding:8px 0 40px}
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(181,135,90,.14);color:var(--gold2);font-weight:600;font-size:13px;margin-bottom:14px;border:1px solid rgba(181,135,90,.35)}
+.hero h1{font-size:clamp(30px,5vw,52px);max-width:820px}
+.hero .lead{font-size:18px;color:#d6d3ce;max-width:680px;margin-bottom:12px}
+.hrow{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;margin-top:18px}
+.aviso{flex:1 1 320px;font-size:15px;color:var(--mut);border-left:2px solid var(--gold);padding:4px 0 4px 14px;margin:0;align-self:center}
+.counter{flex:0 1 360px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.counter b{font:600 30px Fraunces,serif;color:var(--ink)}
+.bar{height:6px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width 1s ease}
+@media(max-width:600px){.hero .lead{font-size:16px}.hero h1{font-size:30px}.counter{padding:12px 14px}.counter b{font-size:26px}.aviso{font-size:14px}}
+</style>
+<div class="dk1">
+<header class="top"><div class="wrap"><div class="brand"><img src="logo.png" alt="" width="48" height="48"><div class="logo">SUBEAUTY<small>Goiânia · 30 anos de mercado</small></div></div><a class="btn btn-ghost" href="#regras" style="min-height:44px;padding:0 18px">Regras</a></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Inauguração 2027 · 1.500 atendimentos gratuitos</span>
+    <h1>Agende seu atendimento gratuito na SUBEAUTY.</h1>
+    <p class="lead">Corte, barba com sobrancelha ou higienização capilar, com visagismo, em frente ao Parque Vaca Brava. São 500 vagas, e cada pessoa tem direito a 3 atendimentos gratuitos, um por visita: 1.500 atendimentos no total.</p>
+    <div class="hrow">
+      <div class="counter" aria-live="polite">
+        <div><b id="restantes">—</b> <span class="muted">de <span id="limite">500</span> vagas restantes</span><div class="small muted">Cada vaga = 3 atendimentos gratuitos</div></div>
+        <div class="bar"><i id="barra"></i></div>
+        <div class="small muted" style="margin-top:8px" id="demoAviso" hidden>Modo demonstração: os números ainda não são reais.</div>
+      </div>
+      <p class="aviso">Pra garantir o horário, há uma <b>taxa de reserva de R$50</b> por Pix, que volta inteira pra você em crédito válido por 30 dias em serviços ou produtos. <a href="#regras">Veja as regras</a>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.book .box{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:clamp(18px,4vw,40px);margin-top:30px}
+.steps{display:flex;gap:6px;margin-bottom:28px}
+.steps span{flex:1 1 0;display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:13px;font-weight:600;color:var(--mut);border:1px solid transparent}
+.steps i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);font-size:12px}
+.steps em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps span.on i{background:var(--ink);color:#0a0a0a}.steps span.done i{background:rgba(181,135,90,.35)}
+@media(max-width:640px){.steps{gap:4px}.steps span{padding:8px}.steps span.on{flex:1 1 auto}.steps span:not(.on){flex:0 0 auto}.steps span:not(.on) em{display:none}}
+.steps span.on{color:var(--ink);border-color:rgba(181,135,90,.5);background:rgba(181,135,90,.1)}
+.steps span.done{color:var(--ink)}
+.pane{display:none}.pane.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.opt{position:relative;display:block;cursor:pointer;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);transition:border-color .15s,transform .15s,box-shadow .15s}
+.opt:hover{transform:translateY(-2px)}
+.opt input{position:absolute;opacity:0}
+.opt.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 12px 30px rgba(181,135,90,.15)}
+.opt.used{opacity:.4;pointer-events:none}
+.opt b{display:block;font-size:17px}.opt small{color:var(--mut)}
+.extras{margin-top:22px;padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--gold);flex:none;margin-top:2px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.months{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.months button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Manrope;cursor:pointer;text-transform:capitalize}
+.months button.on{background:var(--ink);color:#0a0a0a}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .wd{text-align:center;font-size:12px;color:var(--mut);font-weight:700;padding:4px 0}
+.day{min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:6px 4px;font:600 16px Manrope;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:border-color .15s}
+.day small{font-size:10.5px;font-weight:600;color:var(--mut);line-height:1.15;text-align:center}
+.day:hover:not(:disabled){border-color:var(--gold)}
+.day.sel{border-color:var(--gold);background:rgba(181,135,90,.14)}
+.day:disabled{cursor:not-allowed;opacity:.5}
+.day.curso{opacity:1;background:repeating-linear-gradient(135deg,rgba(181,135,90,.07) 0 6px,transparent 6px 12px)}
+.day.curso small{color:var(--gold2)}.day small b{font-weight:600}.day small .sm{display:none}
+@media(max-width:760px){.day small .lg{display:none}.day small .sm{display:inline}}
+.day.full small,.day.fech small{color:var(--mut)}
+.blank{visibility:hidden}
+.hours{margin-top:20px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.h{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 16px Manrope;cursor:pointer}
+.h:hover:not(:disabled){border-color:var(--gold)}
+.h.sel{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.h:disabled{cursor:not-allowed;text-decoration:line-through;opacity:.45}
+.h span{display:block;font-size:10px;font-weight:600;text-decoration:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:12px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form label{display:block;font-size:14px;font-weight:600}
+.form input{width:100%;margin-top:6px;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Manrope;padding:0 14px}
+.form input:focus{border-color:var(--gold);outline:none}
+.full{grid-column:1/-1}
+.resumo{padding:16px 18px;border-radius:14px;background:rgba(181,135,90,.08);border:1px solid rgba(181,135,90,.3);margin:18px 0}
+.resumo div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:15px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;display:none}
+.msg.on{display:block}.msg.err{background:rgba(224,138,122,.12);color:#f2b2a6;border:1px solid rgba(224,138,122,.35)}
+.pix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pixkey{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 10px 10px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:17px}
+.pixkey span{overflow-wrap:anywhere;font-size:clamp(14px,3.9vw,17px)}.pixkey .btn{flex:none;min-height:44px;padding:0 20px}
+.timer{font:600 28px Fraunces,serif;color:var(--gold2)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:180px;border:2px dashed rgba(181,135,90,.45);border-radius:16px;padding:18px;text-align:center;cursor:pointer;background:rgba(255,255,255,.02)}
+.drop.has{border-style:solid;border-color:var(--ink)}
+.drop input{display:none}
+.okbig{text-align:center;padding:10px 0}
+.atende{display:flex;gap:14px;align-items:center;margin-top:18px;padding:12px;border-radius:16px;background:var(--bg2);border:1px solid rgba(181,135,90,.35)}
+.atende img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--gold)}
+.atende small{display:block;color:var(--gold2);font-weight:700;font-size:12px}.atende b{display:block;font:600 22px Fraunces,serif}.atende span{font-size:13px;color:var(--mut)}
+.quem{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;margin:26px 0;padding:22px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.quem img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:16px;box-shadow:var(--sh)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
+.dr{display:flex;gap:14px;align-items:center}
+.mono{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid rgba(181,135,90,.5);font:600 22px Fraunces,serif;color:var(--gold2)}
+.leve{padding:18px 20px;border-radius:16px;border:1px solid rgba(181,135,90,.35);margin-bottom:18px}
+.leve ul{margin:8px 0 0;padding-left:20px;color:#d6d3ce}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:700px){.quem{grid-template-columns:1fr;padding:16px}.quem img{max-width:300px;justify-self:center}}
+.okbig .ic{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(181,135,90,.15);color:var(--gold2);font-size:38px;border:1px solid rgba(181,135,90,.5)}
+@media(max-width:760px){.opts{grid-template-columns:1fr}.form{grid-template-columns:1fr}.pix{grid-template-columns:1fr}.day{min-height:56px;font-size:14px}.day small{font-size:9.5px}}
+</style>
+</div>
+<section class="book dk2" id="agendar" style="padding-top:36px">
+  <div class="wrap">
+    <div class="box" style="margin-top:0">
+      <div class="steps" id="steps"><span><i>1</i><em>Serviço</em></span><span><i>2</i><em>Data e hora</em></span><span><i>3</i><em>Seus dados</em></span><span><i>4</i><em>Pix</em></span><span><i>5</i><em>Pronto</em></span></div>
+
+      <div class="pane" data-p="0">
+        <h3>Qual atendimento gratuito você quer agora?</h3><p class="small muted">A agenda é ao vivo: quando alguém garante um horário, ele some pra todo mundo.</p>
+        <div class="opts" id="opts"></div>
+        <div class="extras" id="extrasBox" hidden>
+          <b>Quer aproveitar o mesmo horário? (opcional)</b>
+          <div class="small muted">O serviço gratuito que você não usar continua guardado pra próxima visita.</div>
+          <div id="extras"></div>
+        </div>
+        <div class="nav"><span></span><button class="btn btn-gold" id="go1" disabled>Ver datas disponíveis</button></div>
+      </div>
+
+      <div class="pane" data-p="1">
+        <h3>Escolha o dia</h3>
+        <div class="months" id="months"></div>
+        <div class="cal" id="cal"></div>
+        <div class="legend"><span>Dias listrados: Gildo em especialização em visagismo</span><span>Segunda a sábado, 9h às 19h</span><span>Almoço: 12h às 13h</span><span>Atendimento de 1 hora</span></div>
+        <div class="hours" id="hours" hidden><h3 id="hoursTit">Horários</h3><div class="hgrid" id="hgrid"></div></div>
+        <div class="nav"><button class="btn btn-ghost" data-back>Voltar</button><button class="btn btn-gold" id="go2" disabled>Continuar</button></div>
+      </div>
+
+      <div class="pane" data-p="2">
+        <h3>Seus dados</h3>
+        <form class="form" id="dados" novalidate>
+          <label>Nome completo<input id="nome" autocomplete="name" required></label>
+          <label>WhatsApp com DDD<input id="whats" inputmode="tel" autocomplete="tel" placeholder="(62) 9 9999-9999" required></label>
+          <label class="full">Instagram (opcional)<input id="insta" placeholder="@seuperfil"></label>
+        </form>
+        <div class="atende"><img src="gildo.jpg" alt="Gildo"><div><small>Quem vai te atender</small><b>Gildo · Dr. Glip</b><span>Visagista, tricólogo e cosmetólogo · +10 anos</span></div></div>
+        <div class="resumo" id="resumo1"></div>
+        <label class="chk"><input type="checkbox" id="aceite"><span class="small">Li e concordo com as <a href="#regras" target="_self">regras da reserva</a>: taxa de R$50 por Pix, que vira crédito de 30 dias em serviços ou produtos; cancelamento com 24h de antecedência não dá direito a remarcar; falta ou aviso com menos de 24h faz perder a taxa. Autorizo o uso do meu nome, WhatsApp e comprovante só para organizar meu atendimento.</span></label>
+        <div class="msg err" id="err2"></div>
+        <div class="nav"><button class="btn btn-ghost" data-back>Voltar</button><button class="btn btn-gold" id="go3">Reservar e ir para o Pix</button></div>
+      </div>
+
+      <div class="pane" data-p="3">
+        <h3>Garanta seu horário com o Pix de R$50</h3>
+        <p class="muted">Seu horário está separado por <span class="timer" id="timer">20:00</span>. O horário só é confirmado depois que você envia o comprovante. Esta página fica salva: pode sair pra pagar e voltar.</p>
+        <div class="pix">
+          <div>
+            <div style="font-weight:700;margin-bottom:8px">1. Pague R$50 por Pix com esta chave (e-mail)</div>
+            <div class="pixkey"><span id="pixkey"></span><button class="btn btn-gold" id="copiar">Copiar</button></div>
+            <div class="small muted" style="margin-top:8px">No app do banco, confira se o recebedor é <b id="pixTit"></b> e o valor é R$50,00.</div>
+            <div class="resumo" id="resumo2"></div>
+          </div>
+          <div>
+            <div style="font-weight:700;margin-bottom:8px">2. Volte aqui e envie o comprovante</div><label class="drop" id="drop"><input type="file" id="arquivo" accept="image/*,application/pdf"><b id="dropTxt">Toque para enviar o comprovante</b><span class="small muted">Foto ou print do Pix, ou PDF (até 8 MB)</span></label>
+            <div class="msg err" id="err3"></div>
+            <button class="btn btn-gold" id="go4" style="width:100%;margin-top:14px" disabled>Enviar comprovante e confirmar</button>
+          </div>
+        </div>
+        <div class="nav"><button class="btn btn-ghost" id="trocar">Trocar horário</button><span></span></div>
+      </div>
+
+      <div class="pane" data-p="4">
+        <div class="okbig">
+          <div class="ic">✓</div>
+          <h3>Comprovante recebido. Seu horário está garantido.</h3>
+          <p class="muted" id="okTxt"></p>
+        </div>
+        <div class="quem">
+          <img src="gildo.jpg" alt="Gildo, quem vai te atender">
+          <div>
+            <span class="tag">Quem vai te atender</span>
+            <h2>Gildo <span style="color:var(--gold2);font-size:.7em">· Dr. Glip</span></h2>
+            <p>São mais de 10 anos de profissão. Conhecido como Dr. Glip, Gildo vem de Natal (RN) e é um dos grandes nomes do visagismo masculino. Trabalha com transplante capilar, é tricólogo e cosmetólogo e fez todas as formações com o Dr. Visagista, entre outros profissionais da área.</p>
+            <p class="muted">A técnica e o atendimento estão no mesmo nível do Dr. Visagista. Ele chegou a Goiânia agora, e você vai conhecer o trabalho dele de perto.</p>
+            <div class="chips"><span>+10 anos</span><span>Tricologia</span><span>Cosmetologia</span><span>Transplante capilar</span><span>Visagismo</span></div>
+            <a class="btn btn-ghost" id="gildoIg" href="#" target="_blank" rel="noopener" hidden style="margin-bottom:16px">Acompanhe o Gildo no Instagram</a>
+            <div class="dr"><div class="mono">P</div><div><b>Método Dr. Visagista</b><div class="small muted">Paulo, o Dr. Visagista, assina o método da casa.</div></div></div>
+          </div>
+        </div>
+        <div class="leve">
+          <b>O que você leva desse atendimento</b>
+          <ul><li>Um corte pensado pra durar de 30 a 40 dias, sem escova, secador ou pomada</li><li>Uma proposta de visagismo aplicável ao seu rosto e estilo</li><li>Os produtos ideais pro seu tipo de cabelo</li><li>Um cronograma capilar pra saber como lavar e cuidar em casa</li></ul>
+        </div>
+        <p class="small muted" style="text-align:center">A nossa assessoria vai te chamar no WhatsApp com os próximos detalhes. O site é seguro; qualquer dúvida, fale com a gente no <a id="igLink" href="#">Instagram</a>.</p>
+        <div class="ctas" style="justify-content:center;margin-top:14px"><button class="btn btn-gold" id="proximo">Agendar meu próximo serviço</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{border:0}
+.exp .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.card .n{font:600 40px Fraunces,serif;color:var(--gold2);line-height:1}
+.card h3{margin-top:14px;font-size:20px}
+.card p{color:var(--mut);margin:0;font-size:15px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.exp .head{grid-template-columns:1fr;gap:10px}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+</style>
+<section class="exp light" id="experiencia">
+  <div class="wrap">
+    <div class="head">
+      <h2>Não é uma barbearia de bairro.</h2>
+      <p class="muted">A SUBEAUTY tem 30 anos de mercado e fica em frente ao Parque Vaca Brava. Aqui o corte começa por uma leitura do seu rosto, do seu cabelo e da sua rotina. Você sai sabendo exatamente como manter o resultado em casa.</p>
+    </div>
+    <div class="grid4">
+      <div class="card"><div class="n">30–40</div><h3>dias de corte em forma</h3><p>Um corte pensado pra durar, sem precisar de escova, secador ou pomada no dia a dia.</p></div>
+      <div class="card"><div class="n">1</div><h3>proposta de visagismo</h3><p>Uma proposta aplicável ao formato do seu rosto, ao seu estilo e ao que você faz da vida.</p></div>
+      <div class="card"><div class="n">✓</div><h3>Produtos certos pra você</h3><p>Você sai sabendo quais produtos combinam com o seu tipo de cabelo, e por quê.</p></div>
+      <div class="card"><div class="n">↻</div><h3>Cronograma capilar</h3><p>Um roteiro simples de como lavar e cuidar do cabelo entre um atendimento e outro.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.serv{border:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.sv{position:relative;overflow:hidden}
+.sv .free{position:absolute;top:18px;right:18px;font-size:13px;font-weight:700;color:#0a0a0a;background:var(--ink);padding:4px 10px;border-radius:999px}
+.sv .add{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.sv .add b{color:var(--ink)}
+.nota{margin-top:22px;padding:18px 20px;border-radius:var(--r);border:1px dashed rgba(181,135,90,.45);color:#d9d3c6}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="serv dk3" id="servicos">
+  <div class="wrap">
+    <h2>Seus 3 atendimentos gratuitos</h2>
+    <p class="muted" style="max-width:640px">Cada pessoa tem direito a um de cada. Você usa um por visita e agenda o próximo quando quiser, enquanto houver agenda.</p>
+    <div class="grid3">
+      <div class="card sv"><span class="free">Grátis</span><h3>Corte</h3><p>Corte com visagismo, pensado pra durar de 30 a 40 dias sem finalização diária.</p><div class="add">No mesmo dia de outro serviço: <b>R$107</b></div></div>
+      <div class="card sv"><span class="free">Grátis</span><h3>Barba + sobrancelha</h3><p>Desenho de barba de acordo com o formato do rosto. A sobrancelha já está incluída.</p><div class="add">No mesmo dia de outro serviço: <b>R$107</b></div></div>
+      <div class="card sv"><span class="free">Grátis</span><h3>Higienização capilar</h3><p>Com shampoo e condicionador específicos pra classificação do seu cabelo. Nada de produto genérico.</p><div class="add">No mesmo dia de outro serviço: <b>R$37</b></div></div>
+    </div>
+    <p class="nota"><b>Exemplo:</b> você agendou o corte gratuito e quer fazer a barba no mesmo dia. A barba sai por R$107, paga na barbearia, e a sua barba gratuita continua guardada pra próxima visita. Fazer o adicional é opcional.</p>
+  </div>
+</section>
+
+<style>
+.regras ol{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:r}
+.regras li{counter-increment:r;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.regras li::before{content:counter(r);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(181,135,90,.15);color:var(--gold2);font:600 17px Fraunces,serif}
+.regras li b{display:block}
+.regras li span{color:var(--mut);font-size:15px}
+</style>
+<section class="regras light" id="regras">
+  <div class="wrap">
+    <h2>Regras claras da reserva</h2>
+    <p class="muted" style="max-width:680px">Todo mundo que já marcou um horário sabe: muita gente agenda e não aparece, e quem queria vir fica sem vaga. A taxa de reserva existe pra que cada horário vá pra quem realmente vem.</p>
+    <ol>
+      <li><div><b>Taxa de reserva de R$50 por agendamento</b><span>Paga por Pix na chave phidentidade@gmail.com (PH Barbearia LTDA). O horário só é confirmado depois que você envia o comprovante por esta página.</span></div></li>
+      <li><div><b>Compareceu: os R$50 viram crédito</b><span>O valor inteiro vira crédito válido por 30 dias, em qualquer serviço ou produto da SUBEAUTY.</span></div></li>
+      <li><div><b>Cancelou com 24h de antecedência</b><span>O crédito de R$50 continua valendo por 30 dias, mas o atendimento gratuito daquele horário não é remarcado.</span></div></li>
+      <li><div><b>Faltou ou avisou com menos de 24h</b><span>A taxa não é devolvida: ela cobre o horário que ficou vazio e que outra pessoa poderia ter usado.</span></div></li>
+      <li><div><b>Prefere o dinheiro de volta?</b><span>Em vez do crédito, você pode pedir o reembolso dos R$50 pelo nosso WhatsApp em até 7 dias depois do pagamento.</span></div></li>
+      <li><div><b>Um atendimento gratuito por visita</b><span>Cada pessoa tem 1 corte, 1 barba com sobrancelha e 1 higienização gratuitos. Serviços a mais no mesmo dia são opcionais: R$107 (corte ou barba) e R$37 (higienização), pagos na barbearia.</span></div></li>
+      <li><div><b>Enquanto durarem as 500 vagas</b><span>O contador mostra quantas pessoas ainda podem entrar na campanha. Quem já entrou pode agendar os outros serviços enquanto houver horário na agenda.</span></div></li>
+      <li><div><b>Seus dados</b><span>Usamos nome, WhatsApp e comprovante só para confirmar e organizar seu atendimento. Você pode pedir a exclusão a qualquer momento.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--gold2);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mut);margin:10px 0 0}
+footer{padding:40px 0 60px;background:linear-gradient(180deg,#121212,#000);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+<section class="faq dk1">
+  <div class="wrap" style="max-width:820px">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>É gratuito mesmo?</summary><p>Sim. O serviço é gratuito. A taxa de R$50 é só uma garantia de que você vem e volta inteira em crédito pra usar em serviços ou produtos em até 30 dias.</p></details>
+    <details><summary>Quem vai me atender?</summary><p>O Gildo, visagista, tricólogo e cosmetólogo, com o método do Dr. Visagista.</p></details>
+    <details><summary>Posso fazer corte e barba no mesmo dia?</summary><p>Pode. Um dos dois é gratuito e o outro custa R$107, pago na barbearia. O gratuito que você não usou fica guardado pra próxima visita.</p></details>
+    <details><summary>Posso remarcar?</summary><p>Como o atendimento é gratuito, não fazemos remarcação. Se cancelar com 24h de antecedência, o crédito de R$50 continua seu por 30 dias.</p></details>
+    <details><summary>Onde fica?</summary><p>Na SUBEAUTY, em frente ao Parque Vaca Brava, em Goiânia. O endereço completo vai junto com a confirmação pelo WhatsApp.</p></details>
+    <details><summary>O site é seguro?</summary><p>Sim. O comprovante fica guardado de forma privada e só a equipe da SUBEAUTY tem acesso. Qualquer dúvida, fale com a gente no Instagram.</p></details>
+  </div>
+</section>
+<footer><div class="wrap"><span>SUBEAUTY · 30 anos · em frente ao Parque Vaca Brava, Goiânia</span><a id="igFoot" href="#">Instagram</a></div></footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="api.js"></script>
+<script>
+{
+const C = window.CAMPANHA, A = window.API;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const SERV = { corte: "Corte", barba: "Barba + sobrancelha", higienizacao: "Higienização capilar" };
+const brl = v => "R$" + v.toLocaleString("pt-BR");
+const MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const SEM = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const ERR = {
+  TERMOS:"Pra continuar, marque que você leu e concorda com as regras.", NOME:"Escreva seu nome completo.", WHATSAPP:"Confira o WhatsApp: DDD + número.",
+  HORARIO_INVALIDO:"Esse horário não está disponível.", FORA_PERIODO:"Essa data está fora do período da campanha.", DIA_BLOQUEADO:"Nesse dia o Gildo não atende.",
+  ANTECEDENCIA:"Agende com pelo menos 2 horas de antecedência.", SERVICO_JA_USADO:"Você já usou esse serviço gratuito. Escolha um dos outros dois.",
+  MESMO_DIA:"Você já tem um atendimento gratuito nesse dia. Pra fazer mais de um serviço no mesmo dia, marque o adicional na etapa 1.",
+  ESGOTADO:"As 500 vagas acabaram. Obrigado pelo interesse!", HORARIO_OCUPADO:"Alguém garantiu esse horário segundos antes de você. Escolha outro.",
+  NAO_ENCONTRADO:"Não achamos sua reserva. Comece de novo, por favor.", ARQUIVO:"Não foi possível enviar esse arquivo.", STATUS:"Essa reserva não pode mais receber comprovante."
+};
+const msgErro = e => ERR[e.codigo] || "Algo deu errado. Tente de novo em instantes." ;
+
+const S = { servico: null, extras: [], dia: null, hora: null, mes: 0, usados: [], ocup: new Set(), bloq: {}, cfg: null, reserva: null, arquivo: null };
+try { const s = JSON.parse(localStorage.getItem("gildo_cliente") || "null"); if (s) { $("#nome").value = s.nome || ""; $("#whats").value = s.whats || ""; $("#insta").value = s.insta || ""; } } catch {}
+
+if (C.gildoInstagram) { $("#gildoIg").href = "https://instagram.com/" + C.gildoInstagram.replace(/^@/, ""); $("#gildoIg").textContent = "Acompanhe o Gildo no Instagram · @" + C.gildoInstagram.replace(/^@/, ""); $("#gildoIg").hidden = false; }
+$("#pixkey").textContent = C.pix; $("#pixTit").textContent = C.pixTitular;
+for (const id of ["#igLink","#igFoot"]) { $(id).href = C.instagram; $(id).textContent = id === "#igFoot" ? "Instagram " + C.instagramNome : "Instagram"; }
+
+// ---------- contador ----------
+async function contador() {
+  try {
+    const s = await A.status(); S.cfg = s;
+    const rest = Math.max(0, s.limite - s.pessoas);
+    $("#restantes").textContent = rest.toLocaleString("pt-BR"); $("#limite").textContent = s.limite;
+    requestAnimationFrame(() => $("#barra").style.width = (100 * rest / s.limite) + "%");
+    $("#demoAviso").hidden = A.real;
+  } catch { $("#restantes").textContent = "—"; }
+}
+
+// ---------- passos ----------
+let passo = 0;
+function ir(n, rolar = true) {
+  passo = n;
+  $$(".pane").forEach(p => p.classList.toggle("on", +p.dataset.p === n));
+  $$("#steps span").forEach((s, i) => { s.classList.toggle("on", i === n); s.classList.toggle("done", i < n); });
+  if (rolar) $("#agendar").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$$("[data-back]").forEach(b => b.onclick = () => ir(passo - 1));
+
+// passo 1
+function desenharOpcoes() {
+  $("#opts").innerHTML = Object.entries(SERV).map(([k, v]) =>
+    `<label class="opt ${S.servico === k ? "sel" : ""} ${S.usados.includes(k) ? "used" : ""}"><input type="radio" name="sv" value="${k}" ${S.usados.includes(k) ? "disabled" : ""}><b>${v}</b><small>${S.usados.includes(k) ? "Você já usou" : "Gratuito"}</small></label>`).join("");
+  $$("#opts input").forEach(i => i.onchange = () => { S.servico = i.value; S.extras = []; desenharOpcoes(); });
+  if (S.servico) {
+    $("#extrasBox").hidden = false;
+    $("#extras").innerHTML = Object.keys(SERV).filter(k => k !== S.servico).map(k =>
+      `<label class="chk"><input type="checkbox" value="${k}" ${S.extras.includes(k) ? "checked" : ""}><span><b>${SERV[k]}</b> no mesmo horário por ${brl(C.precosAdicionais[k])} <span class="small muted">(pago na barbearia)</span></span></label>`).join("");
+    $$("#extras input").forEach(i => i.onchange = () => { S.extras = $$("#extras input:checked").map(x => x.value); });
+  } else $("#extrasBox").hidden = true;
+  $("#go1").disabled = !S.servico;
+}
+$("#go1").onclick = async () => { ir(1); await carregarAgenda(); };
+
+// passo 2: agenda
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const iso = (dia, h) => `${dia}T${String(h).padStart(2, "0")}:00:00-03:00`;
+const parseDia = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+function meses() {
+  const a = parseDia(S.cfg.data_inicio), b = parseDia(S.cfg.data_fim), out = [];
+  for (let d = new Date(a.getFullYear(), a.getMonth(), 1); d <= b; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) out.push(d);
+  return out;
+}
+async function carregarAgenda() {
+  try {
+    if (!S.cfg) await contador();
+    const [bl, oc] = await Promise.all([A.bloqueios(), A.ocupados(S.cfg.data_inicio, S.cfg.data_fim)]);
+    S.bloq = Object.fromEntries(bl.map(b => [b.dia, b.motivo]));
+    S.ocup = new Set(oc.map(x => new Date(x).getTime()));
+  } catch (e) { $("#cal").innerHTML = `<p class="muted" style="grid-column:1/-1">Não foi possível carregar a agenda agora. Atualize a página.</p>`; return; }
+  desenharMeses(); desenharCal(); if (S.dia) desenharHoras();
+}
+function livres(dia) {
+  const lim = Date.now() + 2 * 36e5;
+  return C.horas.filter(h => { const t = new Date(iso(dia, h)).getTime(); return t > lim && !S.ocup.has(t); }).length;
+}
+function desenharMeses() {
+  const ms = meses();
+  $("#months").innerHTML = ms.map((m, i) => `<button class="${i === S.mes ? "on" : ""}" data-m="${i}">${MES[m.getMonth()]} ${m.getFullYear()}</button>`).join("");
+  $$("#months button").forEach(b => b.onclick = () => { S.mes = +b.dataset.m; desenharMeses(); desenharCal(); });
+}
+function desenharCal() {
+  const m = meses()[S.mes], ini = parseDia(S.cfg.data_inicio), fim = parseDia(S.cfg.data_fim);
+  let h = ["D","S","T","Q","Q","S","S"].map(x => `<div class="wd">${x}</div>`).join("");
+  for (let i = 0; i < m.getDay(); i++) h += `<div class="blank"></div>`;
+  const nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+  for (let d = 1; d <= nd; d++) {
+    const dt = new Date(m.getFullYear(), m.getMonth(), d), k = ymd(dt);
+    let cls = "", txt = "", dis = true;
+    if (dt < ini || dt > fim) { cls = "fech"; txt = ""; }
+    else if (dt.getDay() === 0) { cls = "fech"; txt = "Fechado"; }
+    else if (S.bloq[k]) { cls = /especializa/i.test(S.bloq[k]) ? "curso" : "fech"; txt = /especializa/i.test(S.bloq[k]) ? "<b class='lg'>Especialização</b><b class='sm'>Curso</b>" : "Fechado"; }
+    else { const l = livres(k); if (l === 0) { cls = "full"; txt = "Lotado"; } else { dis = false; txt = l + (l === 1 ? " livre" : " livres"); } }
+    const title = S.bloq[k] ? ` title="${S.bloq[k].replace(/"/g, "&quot;")}"` : "";
+    h += `<button class="day ${cls} ${S.dia === k ? "sel" : ""}" data-d="${k}" ${dis && cls !== "curso" ? "disabled" : ""}${title}>${d}<small>${txt}</small></button>`;
+  }
+  $("#cal").innerHTML = h;
+  $$("#cal .day").forEach(b => b.onclick = () => {
+    const k = b.dataset.d;
+    if (S.bloq[k]) { $("#hours").hidden = false; $("#hoursTit").textContent = "Dia indisponível"; $("#hgrid").innerHTML = `<p class="muted" style="grid-column:1/-1">${S.bloq[k]}. Nesse dia não há atendimentos. Escolha outra data.</p>`; return; }
+    S.dia = k; S.hora = null; desenharCal(); desenharHoras();
+  });
+}
+function desenharHoras() {
+  const dt = parseDia(S.dia), lim = Date.now() + 2 * 36e5;
+  $("#hours").hidden = false;
+  $("#hoursTit").textContent = `${SEM[dt.getDay()]}, ${dt.getDate()} de ${MES[dt.getMonth()]} · horários do Gildo`;
+  $("#hgrid").innerHTML = C.horas.map(h => {
+    const t = new Date(iso(S.dia, h)).getTime(), oc = S.ocup.has(t), pass = t <= lim;
+    return `<button class="h ${S.hora === h ? "sel" : ""}" data-h="${h}" ${oc || pass ? "disabled" : ""}>${String(h).padStart(2, "0")}:00${oc ? "<span>Reservado</span>" : ""}</button>`;
+  }).join("");
+  $$("#hgrid .h").forEach(b => b.onclick = () => { S.hora = +b.dataset.h; desenharHoras(); $("#go2").disabled = false; });
+  $("#go2").disabled = S.hora == null;
+}
+$("#go2").onclick = () => { resumo("#resumo1"); ir(2); };
+setInterval(() => { if (passo === 1 && S.cfg) carregarAgenda(); }, 30000);
+
+function resumo(sel) {
+  const dt = parseDia(S.dia);
+  const ex = S.extras.map(k => `<div><span>+ ${SERV[k]} (adicional)</span><b>${brl(C.precosAdicionais[k])} na barbearia</b></div>`).join("");
+  $(sel).innerHTML = `<div><span>${SERV[S.servico]}</span><b>Gratuito</b></div>${ex}<div><span>${SEM[dt.getDay()]}, ${dt.getDate()} de ${MES[dt.getMonth()]}</span><b>${String(S.hora).padStart(2, "0")}:00</b></div><div><span>Com</span><b>Gildo</b></div><div><span>Taxa de reserva (vira crédito)</span><b>${brl(C.taxaReserva)} via Pix</b></div>`;
+}
+
+// passo 3: dados + reserva
+const erroEm = (sel, t) => { const m = $(sel); m.textContent = t || ""; m.classList.toggle("on", !!t); };
+$("#go3").onclick = async () => {
+  erroEm("#err2");
+  const nome = $("#nome").value.trim(), whats = $("#whats").value.trim(), insta = $("#insta").value.trim();
+  if (nome.length < 3) return erroEm("#err2", ERR.NOME);
+  if (whats.replace(/\D/g, "").length < 10) return erroEm("#err2", ERR.WHATSAPP);
+  if (!$("#aceite").checked) return erroEm("#err2", ERR.TERMOS);
+  try { localStorage.setItem("gildo_cliente", JSON.stringify({ nome, whats, insta })); } catch {}
+  const b = $("#go3"); b.disabled = true; b.textContent = "Reservando…";
+  try {
+    const r = await A.reservar({ nome, whatsapp: whats, instagram: insta, servico: S.servico, extras: S.extras, inicio: iso(S.dia, S.hora), aceite: true });
+    S.reserva = { ...r, servico: S.servico, extras: S.extras, dia: S.dia, hora: S.hora };
+    try { localStorage.setItem("gildo_reserva", JSON.stringify(S.reserva)); } catch {}
+    abrirPix();
+  } catch (e) {
+    erroEm("#err2", msgErro(e));
+    if (e.codigo === "HORARIO_OCUPADO") { S.hora = null; await carregarAgenda(); }
+  } finally { b.disabled = false; b.textContent = "Reservar e ir para o Pix"; }
+};
+
+// passo 4: pix + comprovante
+let tick;
+function abrirPix() {
+  resumo("#resumo2"); ir(3);
+  clearInterval(tick);
+  const fim = new Date(S.reserva.expira_em).getTime();
+  const f = () => { const s = Math.max(0, Math.round((fim - Date.now()) / 1000)); $("#timer").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; if (!s) { clearInterval(tick); $("#timer").textContent = "tempo esgotado"; } };
+  f(); tick = setInterval(f, 1000);
+}
+$("#copiar").onclick = async () => {
+  const b = $("#copiar");
+  try { await navigator.clipboard.writeText(C.pix); b.textContent = "Copiado ✓"; }
+  catch { const r = document.createRange(); r.selectNodeContents($("#pixkey")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand("copy"); b.textContent = "Copiado ✓"; } catch { b.textContent = "Selecionado"; } }
+  setTimeout(() => b.textContent = "Copiar", 2500);
+};
+$("#arquivo").onchange = e => {
+  const f = e.target.files[0]; erroEm("#err3");
+  if (!f) return;
+  if (f.size > 8 * 1024 * 1024) { erroEm("#err3", "Arquivo muito grande. Envie um print (até 8 MB)."); return; }
+  S.arquivo = f; $("#drop").classList.add("has"); $("#dropTxt").textContent = "✓ " + f.name; $("#go4").disabled = false;
+};
+$("#go4").onclick = async () => {
+  if (!S.arquivo || !S.reserva) return;
+  const b = $("#go4"); b.disabled = true; b.textContent = "Enviando…"; erroEm("#err3");
+  try {
+    await A.enviarComprovante(S.reserva.id, S.reserva.token, S.arquivo);
+    try { localStorage.removeItem("gildo_reserva"); } catch {}
+    clearInterval(tick); concluir();
+  } catch (e) {
+    erroEm("#err3", e.codigo === "HORARIO_OCUPADO" ? "O tempo de reserva acabou e outra pessoa ficou com esse horário. Fale com a gente pelo Instagram que resolvemos seu Pix." : msgErro(e));
+    b.disabled = false;
+  } finally { b.textContent = "Enviar comprovante e confirmar"; }
+};
+$("#trocar").onclick = () => { clearInterval(tick); S.reserva = null; try { localStorage.removeItem("gildo_reserva"); } catch {} S.hora = null; ir(1); carregarAgenda(); };
+
+// passo 5
+function concluir() {
+  const r = S.reserva, dt = parseDia(r.dia), quando = `${SEM[dt.getDay()]}, ${dt.getDate()} de ${MES[dt.getMonth()]}, às ${String(r.hora).padStart(2, "0")}:00`;
+  $("#okTxt").textContent = `${SERV[r.servico]}, ${quando}, na SUBEAUTY.`;
+  ir(4); contador();
+}
+$("#proximo").onclick = async () => {
+  S.usados = []; try { S.usados = await A.usados($("#whats").value); } catch {}
+  S.servico = null; S.extras = []; S.dia = null; S.hora = null; S.reserva = null; S.arquivo = null;
+  $("#drop").classList.remove("has"); $("#dropTxt").textContent = "Toque para enviar o comprovante"; $("#arquivo").value = ""; $("#hours").hidden = true;
+  desenharOpcoes(); ir(0);
+};
+
+// retomar uma reserva aberta (ex.: saiu pra pagar o Pix e voltou)
+try {
+  const r = JSON.parse(localStorage.getItem("gildo_reserva") || "null");
+  if (r && new Date(r.expira_em).getTime() > Date.now() - 6e5) { Object.assign(S, { reserva: r, servico: r.servico, extras: r.extras || [], dia: r.dia, hora: r.hora }); }
+} catch {}
+
+desenharOpcoes(); ir(0, false);
+try { history.scrollRestoration = "manual"; } catch {}
+if (!location.hash) window.scrollTo(0, 0);
+contador().then(() => { if (S.reserva) abrirPix(); });
+}
+</script>
+</body>
+</html>

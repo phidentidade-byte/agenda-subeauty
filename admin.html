@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel · Agenda do Gildo · SUBEAUTY</title>
+<meta name="claude:search" content="Painel da equipe da barbearia para a agenda da campanha: horários do dia, lista de agendados com status e comprovantes, lista de quem não pagou para retorno e ajustes de período e dias bloqueados.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111111;--card:#171717;--line:rgba(255,255,255,.11);--ink:#f6f4f0;--mut:#a6a39e;--gold:#b5875a;--gold2:#d2a77c;--ok:#7fc49b;--warn:#e6c26e;--bad:#e08a7a;--sh:0 14px 34px rgba(0,0,0,.35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0 0 .4em;line-height:1.1}
+h1{font-size:28px}h2{font-size:22px}
+a{color:var(--gold2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Manrope;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}
+.gold{background:var(--ink);color:#0a0a0a;border:0}
+.sm{min-height:36px;padding:0 12px;font-size:13px}
+input,select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Manrope;padding:0 12px}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.muted{color:var(--mut)}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login .card{width:100%;max-width:400px;display:grid;gap:12px}
+.login label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.msg{padding:10px 12px;border-radius:12px;font-size:14px;display:none}.msg.on{display:block}
+.msg.err{background:rgba(224,138,122,.12);color:#f2b2a6}.msg.ok{background:rgba(127,196,155,.12);color:#a9e0bf}
+</style>
+<div class="login" id="login" hidden>
+  <form class="card" id="fLogin">
+    <img src="logo.png" alt="SUBEAUTY" width="64" height="64" style="display:block;margin:0 auto 4px"><div style="text-align:center"><h1>Agenda do Gildo</h1><div class="muted small">Acesso da equipe SUBEAUTY</div></div>
+    <label>E-mail<input id="lEmail" type="email" autocomplete="email" required></label>
+    <label>Senha<input id="lSenha" type="password" autocomplete="current-password" required minlength="6"></label>
+    <div class="msg" id="lMsg"></div>
+    <button class="btn gold" type="submit">Entrar</button>
+    <button class="btn" type="button" id="criar">Primeiro acesso: criar minha senha</button>
+    <div class="small muted">No primeiro acesso, confirme pelo link que chega no seu e-mail. Só e-mails liberados pelo Paulo veem os dados.</div>
+  </form>
+</div>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.top .sp{flex:1}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+.tabs button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 14px Manrope;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+.kpi b{display:block;font:600 30px Fraunces,serif;color:var(--gold2);line-height:1.1}
+.kpi span{font-size:13px;color:var(--mut)}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.view{display:none;padding-bottom:60px}.view.on{display:block}
+.dayhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.slot{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:8px}
+.slot.free{background:transparent;border-style:dashed;color:var(--mut)}
+.slot .hr{font:600 20px Fraunces,serif}
+.slot .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){.slot{grid-template-columns:56px minmax(0,1fr)}.slot .acts{grid-column:1/-1;justify-content:flex-start}}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.p-comprovante_enviado{background:rgba(230,194,110,.15);color:var(--warn)}
+.p-confirmado{background:rgba(127,196,155,.15);color:var(--ok)}
+.p-compareceu{background:rgba(127,196,155,.25);color:#bfe9cf}
+.p-faltou,.p-cancelado{background:rgba(224,138,122,.15);color:var(--bad)}
+.p-aguardando_pix,.p-expirado{background:rgba(255,255,255,.07);color:var(--mut)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:700}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;padding-left:7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+.cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cfg label{display:grid;gap:6px;font-weight:600;font-size:14px}
+@media(max-width:700px){.cfg{grid-template-columns:1fr}}
+.list{display:grid;gap:6px;margin-top:10px}
+.list div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--bg2)}
+@media(max-width:700px){.top{position:static}.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kpis .card{padding:12px;border-radius:14px}.kpi b{font-size:22px}.kpi span{font-size:11.5px;display:block;line-height:1.3}}
+.demo{background:rgba(230,194,110,.12);color:var(--warn);padding:8px 12px;border-radius:12px;font-size:13px;margin-top:12px}
+</style>
+<div id="app" hidden>
+  <header class="top"><div class="wrap"><img src="logo.png" alt="SUBEAUTY" width="38" height="38" style="display:block"><h1 style="margin:0;font-size:22px">Agenda do Gildo</h1><span class="sp"></span><span class="small muted" id="quem"></span><button class="btn sm" id="atualizar">Atualizar</button><button class="btn sm" id="sair">Sair</button></div></header>
+  <main class="wrap">
+    <div class="demo" id="demo" hidden>Modo demonstração: dados de exemplo. Os dados reais aparecem quando o banco estiver ligado.</div>
+    <div class="kpis">
+      <div class="card kpi"><b id="kPessoas">—</b><span>pessoas na campanha</span></div>
+      <div class="card kpi"><b id="kVagas">—</b><span>vagas restantes</span></div>
+      <div class="card kpi"><b id="kConferir">—</b><span>comprovantes a conferir</span></div>
+      <div class="card kpi"><b id="kAgenda">—</b><span>horários ocupados</span></div>
+      <div class="card kpi"><b id="kLeads">—</b><span>não pagaram</span></div>
+    </div>
+    <nav class="tabs" id="tabs"><button data-v="agenda" class="on">Agenda do dia</button><button data-v="clientes">Agendados</button><button data-v="leads">Não pagaram</button><button data-v="ajustes">Ajustes</button></nav>
+
+    <section class="view on" id="v-agenda">
+      <div class="dayhead"><button class="btn sm" id="ant" aria-label="Dia anterior">‹</button><input type="date" id="dia"><button class="btn sm" id="prox" aria-label="Próximo dia">›</button><button class="btn sm" id="hoje">Hoje</button><span class="muted small" id="diaInfo"></span></div>
+      <div id="slots"></div>
+    </section>
+
+    <section class="view" id="v-clientes">
+      <div class="filters"><input id="busca" placeholder="Buscar nome ou WhatsApp"><select id="fStatus"><option value="">Todos os status</option><option value="comprovante_enviado">Comprovante a conferir</option><option value="confirmado">Pix conferido</option><option value="compareceu">Compareceu</option><option value="faltou">Faltou</option><option value="cancelado">Cancelou</option></select><button class="btn sm" id="csv1">Baixar planilha</button></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Quando</th><th>Cliente</th><th>WhatsApp</th><th>Serviço</th><th>Status</th><th>Comprovante</th></tr></thead><tbody id="tCli"></tbody></table></div>
+    </section>
+
+    <section class="view" id="v-leads">
+      <p class="muted">Pessoas que escolheram horário e não enviaram o comprovante. Vale chamar pra entender a dúvida e trazer de volta.</p>
+      <div class="filters"><button class="btn sm" id="csv2">Baixar planilha</button></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Tentou em</th><th>Cliente</th><th>WhatsApp</th><th>Queria</th><th>Horário escolhido</th><th></th></tr></thead><tbody id="tLeads"></tbody></table></div>
+    </section>
+
+    <section class="view" id="v-ajustes">
+      <div class="card" style="margin-bottom:14px">
+        <h2>Período e vagas</h2>
+        <div class="cfg"><label>Primeiro dia da agenda<input type="date" id="cIni"></label><label>Último dia da agenda<input type="date" id="cFim"></label><label>Limite de pessoas<input type="number" id="cLim" min="1"></label><label>Minutos para enviar o comprovante<input type="number" id="cMin" min="5" max="120"></label></div>
+        <button class="btn gold" id="salvarCfg" style="margin-top:14px">Salvar</button> <span class="small muted" id="cfgMsg"></span>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <h2>Dias sem atendimento</h2>
+        <div class="filters"><input type="date" id="bDia"><input id="bMot" value="Gildo em especialização em visagismo"><button class="btn sm" id="addBloq">Bloquear dia</button></div>
+        <div class="list" id="bList"></div>
+      </div>
+      <div class="card">
+        <h2>Quem acessa o painel</h2>
+        <div class="filters"><input type="email" id="aEmail" placeholder="e-mail do Gildo, por exemplo"><button class="btn sm" id="addAdm">Liberar acesso</button></div>
+        <div class="list" id="aList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="api.js"></script>
+<script>
+{
+const C = window.CAMPANHA, A = window.API, sb = A.sb;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SERV = { corte: "Corte", barba: "Barba + sobrancelha", higienizacao: "Higienização" };
+const ST = { aguardando_pix: "Aguardando Pix", comprovante_enviado: "Comprovante a conferir", confirmado: "Pix conferido", compareceu: "Compareceu", faltou: "Faltou", cancelado: "Cancelou", expirado: "Não pagou" };
+const OCUPA = ["comprovante_enviado", "confirmado", "compareceu", "faltou"];
+const PAGOS = OCUPA.concat("cancelado");
+const fmtTel = t => { const d = String(t || ""); return d.length >= 12 ? `(${d.slice(2, 4)}) ${d.slice(4, -4)}-${d.slice(-4)}` : d; };
+const loc = iso => new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const diaDe = iso => new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+const horaDe = iso => +new Date(iso).toLocaleString("en-GB", { timeZone: "America/Sao_Paulo", hour: "2-digit", hour12: false });
+const servTxt = r => SERV[r.servico] + (r.extras && r.extras.length ? " + " + r.extras.map(e => SERV[e] + " (pago)").join(" + ") : "");
+const zap = (tel, txt) => `https://wa.me/${tel}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
+let R = [], CFG = null, BLOQ = [];
+
+// ---------- login ----------
+async function iniciar() {
+  if (!A.real) { $("#demo").hidden = false; $("#app").hidden = false; $("#quem").textContent = "demonstração"; return carregar(); }
+  const { data } = await sb.auth.getSession();
+  if (data.session) { $("#quem").textContent = data.session.user.email; $("#app").hidden = false; $("#login").hidden = true; carregar(); }
+  else { $("#login").hidden = false; $("#app").hidden = true; }
+}
+const lmsg = (t, ok) => { const m = $("#lMsg"); m.textContent = t; m.className = "msg on " + (ok ? "ok" : "err"); };
+$("#fLogin").onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await sb.auth.signInWithPassword({ email: $("#lEmail").value.trim(), password: $("#lSenha").value });
+  if (error) return lmsg(/confirm/i.test(error.message) ? "Confirme seu e-mail pelo link que enviamos e tente de novo." : "E-mail ou senha incorretos.");
+  iniciar();
+};
+$("#criar").onclick = async () => {
+  const email = $("#lEmail").value.trim(), pw = $("#lSenha").value;
+  if (!email || pw.length < 6) return lmsg("Preencha o e-mail e uma senha com pelo menos 6 caracteres.");
+  const { error } = await sb.auth.signUp({ email, password: pw, options: { emailRedirectTo: location.href } });
+  if (error) return lmsg(error.message);
+  lmsg("Pronto! Abra o e-mail que enviamos, clique no link de confirmação e depois entre aqui.", true);
+};
+$("#sair").onclick = async () => { if (sb) await sb.auth.signOut(); location.reload(); };
+
+// ---------- dados ----------
+function demoDados() {
+  const nomes = ["Rafael Mendes", "Lucas Andrade", "Bruno Carvalho", "Thiago Rocha", "Pedro Henrique", "Mateus Lima", "Gustavo Alves", "Felipe Costa", "Diego Martins", "Caio Ribeiro"];
+  const st = ["comprovante_enviado", "confirmado", "confirmado", "comprovante_enviado", "expirado", "confirmado", "aguardando_pix", "expirado", "confirmado", "comprovante_enviado"];
+  const sv = ["corte", "barba", "higienizacao"];
+  return nomes.map((n, i) => ({ id: "d" + i, nome: n, whatsapp: "55629" + String(91234560 + i * 7), instagram: i % 3 ? "" : "@" + n.split(" ")[0].toLowerCase(), servico: sv[i % 3], extras: i === 1 ? ["corte"] : [], inicio: `2027-01-04T${String(C.horas[i % 9]).padStart(2, "0")}:00:00-03:00`, status: st[i], criado_em: new Date(Date.now() - i * 36e5).toISOString(), comprovante_path: OCUPA.includes(st[i]) ? "demo" : null }));
+}
+async function carregar() {
+  try {
+    if (!A.real) { R = demoDados(); CFG = { data_inicio: "2027-01-03", data_fim: "2027-02-27", limite_pessoas: 500, minutos_para_pagar: 20 }; BLOQ = await A.bloqueios(); }
+    else {
+      const [r, c, b] = await Promise.all([
+        sb.from("gildo_reservas").select("*").order("inicio"),
+        sb.from("gildo_config").select("*").eq("id", 1).single(),
+        sb.from("gildo_bloqueios").select("*").order("dia")
+      ]);
+      if (r.error) throw r.error;
+      R = r.data || []; CFG = c.data; BLOQ = b.data || [];
+      const ok = await sb.rpc("gildo_is_admin");
+      if (!ok.data) { document.querySelector("main").innerHTML = `<div class="card" style="margin-top:20px"><h2>Acesso ainda não liberado</h2><p class="muted">Seu e-mail está confirmado, mas ainda não foi liberado. Peça ao Paulo para liberar em Ajustes → Quem acessa o painel.</p></div>`; return; }
+    }
+  } catch (e) { alertar("Não foi possível carregar os dados: " + (e.message || e)); return; }
+  if (!$("#dia").value) { const hoje = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }); $("#dia").value = hoje < CFG.data_inicio ? CFG.data_inicio : hoje; }
+  render();
+}
+function alertar(t) { const d = document.createElement("div"); d.className = "demo"; d.textContent = t; $("main").prepend(d); setTimeout(() => d.remove(), 6000); }
+
+function render() {
+  const pagos = R.filter(r => PAGOS.includes(r.status));
+  const pessoas = new Set(pagos.map(r => r.whatsapp)).size;
+  $("#kPessoas").textContent = pessoas;
+  $("#kVagas").textContent = Math.max(0, CFG.limite_pessoas - pessoas);
+  $("#kConferir").textContent = R.filter(r => r.status === "comprovante_enviado").length;
+  $("#kAgenda").textContent = R.filter(r => OCUPA.includes(r.status)).length;
+  $("#kLeads").textContent = leads().length;
+  renderAgenda(); renderClientes(); renderLeads(); if (!$("#v-ajustes").classList.contains("on")) renderAjustes();
+}
+
+// ---------- agenda ----------
+function acoes(r) {
+  const b = (st, t) => r.status === st ? "" : `<button class="btn sm" data-id="${esc(r.id)}" data-st="${st}">${t}</button>`;
+  return `${r.comprovante_path ? `<button class="btn sm" data-comp="${esc(r.id)}">Comprovante</button>` : ""}<a class="btn sm" target="_blank" rel="noopener" href="${zap(r.whatsapp)}">WhatsApp</a>${b("confirmado", "Pix conferido")}${b("compareceu", "Compareceu")}${b("faltou", "Faltou")}${b("cancelado", "Cancelou")}`;
+}
+function renderAgenda() {
+  const d = $("#dia").value, bl = BLOQ.find(b => b.dia === d), dt = new Date(d + "T12:00:00-03:00");
+  $("#diaInfo").textContent = dt.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  if (dt.getUTCDay() === 0) { $("#slots").innerHTML = `<div class="card muted">Domingo: barbearia fechada.</div>`; return; }
+  if (bl) { $("#slots").innerHTML = `<div class="card muted">${esc(bl.motivo)}. Sem atendimentos.</div>`; return; }
+  $("#slots").innerHTML = C.horas.map(h => {
+    const r = R.find(x => OCUPA.includes(x.status) && diaDe(x.inicio) === d && horaDe(x.inicio) === h);
+    const hr = `<div class="hr">${String(h).padStart(2, "0")}h</div>`;
+    if (!r) return `<div class="slot free">${hr}<div>Livre</div></div>`;
+    return `<div class="slot">${hr}<div><b>${esc(r.nome)}</b> <span class="pill p-${r.status}">${ST[r.status]}</span><div class="small muted">${esc(servTxt(r))} · ${fmtTel(r.whatsapp)}${r.instagram ? " · " + esc(r.instagram) : ""}</div></div><div class="acts">${acoes(r)}</div></div>`;
+  }).join("") + `<div class="small muted" style="margin-top:8px">Almoço 12h às 13h.</div>`;
+}
+const mudaDia = n => { const d = new Date($("#dia").value + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); $("#dia").value = d.toISOString().slice(0, 10); renderAgenda(); };
+$("#ant").onclick = () => mudaDia(-1); $("#prox").onclick = () => mudaDia(1);
+$("#hoje").onclick = () => { $("#dia").value = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }); renderAgenda(); };
+$("#dia").onchange = renderAgenda;
+
+// ---------- agendados ----------
+function filtrados() {
+  const q = $("#busca").value.trim().toLowerCase(), f = $("#fStatus").value;
+  return R.filter(r => PAGOS.includes(r.status) && (!f || r.status === f) && (!q || r.nome.toLowerCase().includes(q) || r.whatsapp.includes(q.replace(/\D/g, "") || "§")));
+}
+function renderClientes() {
+  const rows = filtrados();
+  $("#tCli").innerHTML = rows.map(r => `<tr><td data-l="Quando">${loc(r.inicio)}</td><td data-l="Cliente"><b>${esc(r.nome)}</b>${r.instagram ? `<div class="small muted">${esc(r.instagram)}</div>` : ""}</td><td data-l="WhatsApp"><a target="_blank" rel="noopener" href="${zap(r.whatsapp)}">${fmtTel(r.whatsapp)}</a></td><td data-l="Serviço">${esc(servTxt(r))}</td><td data-l="Status"><span class="pill p-${r.status}">${ST[r.status]}</span></td><td data-l="Comprovante">${r.comprovante_path ? `<button class="btn sm" data-comp="${esc(r.id)}">Ver</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">Ninguém por aqui ainda.</td></tr>`;
+}
+$("#busca").oninput = renderClientes; $("#fStatus").onchange = renderClientes;
+
+// ---------- não pagaram ----------
+function leads() {
+  const pagou = new Set(R.filter(r => PAGOS.includes(r.status)).map(r => r.whatsapp));
+  const visto = new Map();
+  R.filter(r => (r.status === "expirado" || r.status === "aguardando_pix") && !pagou.has(r.whatsapp))
+   .sort((a, b) => b.criado_em.localeCompare(a.criado_em))
+   .forEach(r => { if (!visto.has(r.whatsapp)) visto.set(r.whatsapp, r); });
+  return [...visto.values()];
+}
+function renderLeads() {
+  $("#tLeads").innerHTML = leads().map(r => {
+    const txt = `Oi, ${r.nome.split(" ")[0]}! Aqui é da SUBEAUTY. Vi que você escolheu um horário com o Gildo pra ${SERV[r.servico].toLowerCase()}, mas a reserva não foi concluída. Ficou alguma dúvida? Posso te ajudar a garantir sua vaga.`;
+    return `<tr><td data-l="Tentou em">${loc(r.criado_em)}</td><td data-l="Cliente"><b>${esc(r.nome)}</b></td><td data-l="WhatsApp">${fmtTel(r.whatsapp)}</td><td data-l="Queria">${esc(servTxt(r))}</td><td data-l="Horário">${loc(r.inicio)}</td><td><a class="btn sm gold" target="_blank" rel="noopener" href="${zap(r.whatsapp, txt)}">Chamar no WhatsApp</a></td></tr>`;
+  }).join("") || `<tr><td colspan="6" class="muted">Ninguém na lista.</td></tr>`;
+}
+
+// ---------- ações ----------
+document.addEventListener("click", async e => {
+  const st = e.target.closest("[data-st]"), cp = e.target.closest("[data-comp]");
+  if (st) {
+    const id = st.dataset.id, novo = st.dataset.st, r = R.find(x => x.id === id);
+    if ((novo === "cancelado" || novo === "faltou") && !st.dataset.ok) { st.dataset.ok = 1; st.textContent = "Toque de novo p/ confirmar"; setTimeout(() => { delete st.dataset.ok; st.textContent = novo === "faltou" ? "Faltou" : "Cancelou"; }, 3000); return; }
+    if (A.real) { const { error } = await sb.from("gildo_reservas").update({ status: novo }).eq("id", id); if (error) return alertar("Não salvou: " + error.message); }
+    r.status = novo; render();
+  }
+  if (cp) {
+    const r = R.find(x => x.id === cp.dataset.comp);
+    if (!A.real) return alertar("No modo demonstração não há comprovante de verdade.");
+    const w = window.open("", "_blank");
+    const { data, error } = await sb.storage.from(C.bucket).createSignedUrl(r.comprovante_path, 600);
+    if (error) { if (w) w.close(); return alertar("Não abriu o comprovante: " + error.message); }
+    if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+  }
+});
+
+// ---------- planilhas ----------
+function baixar(nome, linhas) {
+  const csv = "﻿" + linhas.map(l => l.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = nome; a.click();
+}
+$("#csv1").onclick = () => baixar("agendados-gildo.csv", [["Quando", "Nome", "WhatsApp", "Instagram", "Serviço", "Status"], ...filtrados().map(r => [loc(r.inicio), r.nome, r.whatsapp, r.instagram, servTxt(r), ST[r.status]])]);
+$("#csv2").onclick = () => baixar("nao-pagaram-gildo.csv", [["Tentou em", "Nome", "WhatsApp", "Serviço", "Horário escolhido"], ...leads().map(r => [loc(r.criado_em), r.nome, r.whatsapp, servTxt(r), loc(r.inicio)])]);
+
+// ---------- ajustes ----------
+async function renderAjustes() {
+  $("#cIni").value = CFG.data_inicio; $("#cFim").value = CFG.data_fim; $("#cLim").value = CFG.limite_pessoas; $("#cMin").value = CFG.minutos_para_pagar;
+  $("#bList").innerHTML = BLOQ.map(b => `<div><span><b>${new Date(b.dia + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })}</b> · ${esc(b.motivo)}</span><button class="btn sm" data-desbloq="${esc(b.dia)}">Liberar</button></div>`).join("");
+  if (A.real) { const { data } = await sb.from("gildo_admins").select("email").order("email"); $("#aList").innerHTML = (data || []).map(a => `<div><span>${esc(a.email)}</span><button class="btn sm" data-tiraadm="${esc(a.email)}">Remover</button></div>`).join(""); }
+  else $("#aList").innerHTML = `<div><span>${esc(C.pix)}</span></div>`;
+}
+$("#salvarCfg").onclick = async () => {
+  const novo = { data_inicio: $("#cIni").value, data_fim: $("#cFim").value, limite_pessoas: +$("#cLim").value, minutos_para_pagar: +$("#cMin").value };
+  if (A.real) { const { error } = await sb.from("gildo_config").update(novo).eq("id", 1); if (error) return $("#cfgMsg").textContent = "Erro: " + error.message; }
+  Object.assign(CFG, novo); $("#cfgMsg").textContent = "Salvo ✓"; render();
+};
+$("#addBloq").onclick = async () => {
+  const dia = $("#bDia").value, motivo = $("#bMot").value.trim() || "Sem atendimento";
+  if (!dia) return;
+  if (A.real) { const { error } = await sb.from("gildo_bloqueios").insert({ dia, motivo }); if (error) return alertar(error.message); }
+  BLOQ.push({ dia, motivo }); BLOQ.sort((a, b) => a.dia.localeCompare(b.dia)); render();
+};
+$("#addAdm").onclick = async () => {
+  const email = $("#aEmail").value.trim().toLowerCase(); if (!email.includes("@")) return;
+  if (A.real) { const { error } = await sb.from("gildo_admins").insert({ email }); if (error) return alertar(error.message); }
+  $("#aEmail").value = ""; renderAjustes(); alertar("Acesso liberado. A pessoa cria a senha em 'Primeiro acesso' com esse e-mail.");
+};
+document.addEventListener("click", async e => {
+  const d = e.target.closest("[data-desbloq]"), a = e.target.closest("[data-tiraadm]");
+  if (d) { const dia = d.dataset.desbloq; if (A.real) { const { error } = await sb.from("gildo_bloqueios").delete().eq("dia", dia); if (error) return alertar(error.message); } BLOQ = BLOQ.filter(b => b.dia !== dia); render(); }
+  if (a) { if (A.real) { const { error } = await sb.from("gildo_admins").delete().eq("email", a.dataset.tiraadm); if (error) return alertar(error.message); } renderAjustes(); }
+});
+
+// ---------- navegação ----------
+$$("#tabs button").forEach(b => b.onclick = () => { $$("#tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + b.dataset.v)); if (b.dataset.v === "ajustes") renderAjustes(); });
+$("#atualizar").onclick = carregar;
+setInterval(() => { if (!$("#app").hidden && document.visibilityState === "visible") carregar(); }, 60000);
+iniciar();
+}
+</script>
+</body>
+</html>
