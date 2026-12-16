@@ -10,7 +10,7 @@ window.CAMPANHA = {
   instagram: "https://instagram.com/subeauty",
   instagramNome: "@subeauty",
   gildoInstagram: "dr.glip",         // ex.: "gildo.visagista" (sem @)
-  precosAdicionais: { corte: 107, barba: 107, higienizacao: 37 },
+  precosAdicionais: { corte: 147, barba: 147, higienizacao: 37 },
   horas: [9, 10, 11, 13, 14, 15, 16, 17, 18],
   bucket: "gildo-comprovantes"
 };
