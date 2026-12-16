@@ -146,7 +146,7 @@ th{font-size:12px;color:var(--mut);font-weight:700}
 const C = window.CAMPANHA, A = window.API, sb = A.sb;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const SERV = { corte: "Corte", barba: "Barba + sobrancelha", higienizacao: "Higienização" };
+const SERV = { corte: "Corte + sobrancelha", barba: "Barba + sobrancelha", higienizacao: "Higienização" };
 const ST = { aguardando_pix: "Aguardando Pix", comprovante_enviado: "Comprovante a conferir", confirmado: "Pix conferido", compareceu: "Compareceu", faltou: "Faltou", cancelado: "Cancelou", expirado: "Não pagou" };
 const OCUPA = ["comprovante_enviado", "confirmado", "compareceu", "faltou"];
 const PAGOS = OCUPA.concat("cancelado");

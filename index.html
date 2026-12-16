@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Página de agendamento de uma campanha de barbearia: apresenta o barbeiro, os três serviços gratuitos e as regras da taxa de reserva. O visitante escolhe serviço, dia e horário numa agenda ao vivo, paga a reserva por Pix e envia o comprovante. Visual escuro e elegante, com dourado.">
 <meta name="description" content="500 vagas para conhecer o trabalho do Gildo na SUBEAUTY, em frente ao Parque Vaca Brava, Goiânia: corte, barba com sobrancelha e higienização capilar.">
 <meta property="og:title" content="SUBEAUTY · Conheça o Gildo">
-<meta property="og:description" content="500 vagas de inauguração 2027. Corte, barba e higienização capilar com visagismo, em frente ao Parque Vaca Brava.">
+<meta property="og:description" content="500 vagas de inauguração 2027. Corte com sobrancelha, barba com sobrancelha e higienização capilar com visagismo, em frente ao Parque Vaca Brava.">
 
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:image" content="logo.png">
@@ -68,7 +68,7 @@ section{padding:84px 0}
   <div class="wrap">
     <span class="tag">Inauguração 2027 · 1.500 atendimentos gratuitos</span>
     <h1>Agende seu atendimento gratuito na SUBEAUTY.</h1>
-    <p class="lead">Corte, barba com sobrancelha ou higienização capilar, com visagismo, em frente ao Parque Vaca Brava. São 500 vagas, e cada pessoa tem direito a 3 atendimentos gratuitos, um por visita: 1.500 atendimentos no total.</p>
+    <p class="lead">Corte com sobrancelha, barba com sobrancelha ou higienização capilar, com visagismo, em frente ao Parque Vaca Brava. São 500 vagas, e cada pessoa tem direito a 3 atendimentos gratuitos, um por visita: 1.500 atendimentos no total.</p>
     <div class="hrow">
       <div class="counter" aria-live="polite">
         <div><b id="restantes">—</b> <span class="muted">de <span id="limite">500</span> vagas restantes</span><div class="small muted">Cada vaga = 3 atendimentos gratuitos</div></div>
@@ -288,7 +288,7 @@ section{padding:84px 0}
     <h2>Seus 3 atendimentos gratuitos</h2>
     <p class="muted" style="max-width:640px">Cada pessoa tem direito a um de cada. Você usa um por visita e agenda o próximo quando quiser, enquanto houver agenda.</p>
     <div class="grid3">
-      <div class="card sv"><span class="free">Grátis</span><h3>Corte</h3><p>Corte com visagismo, pensado pra durar de 30 a 40 dias sem finalização diária.</p><div class="add">No mesmo dia de outro serviço: <b>R$147</b></div></div>
+      <div class="card sv"><span class="free">Grátis</span><h3>Corte + sobrancelha</h3><p>Corte com visagismo, pensado pra durar de 30 a 40 dias sem finalização diária. A sobrancelha já está incluída.</p><div class="add">No mesmo dia de outro serviço: <b>R$147</b></div></div>
       <div class="card sv"><span class="free">Grátis</span><h3>Barba + sobrancelha</h3><p>Desenho de barba de acordo com o formato do rosto. A sobrancelha já está incluída.</p><div class="add">No mesmo dia de outro serviço: <b>R$147</b></div></div>
       <div class="card sv"><span class="free">Grátis</span><h3>Higienização capilar</h3><p>Com shampoo e condicionador específicos pra classificação do seu cabelo. Nada de produto genérico.</p><div class="add">No mesmo dia de outro serviço: <b>R$37</b></div></div>
     </div>
@@ -313,7 +313,7 @@ section{padding:84px 0}
       <li><div><b>Cancelou com 24h de antecedência</b><span>O crédito de R$50 continua valendo por 30 dias, mas o atendimento gratuito daquele horário não é remarcado.</span></div></li>
       <li><div><b>Faltou ou avisou com menos de 24h</b><span>A taxa não é devolvida: ela cobre o horário que ficou vazio e que outra pessoa poderia ter usado.</span></div></li>
       <li><div><b>Prefere o dinheiro de volta?</b><span>Em vez do crédito, você pode pedir o reembolso dos R$50 pelo nosso WhatsApp em até 7 dias depois do pagamento.</span></div></li>
-      <li><div><b>Um atendimento gratuito por visita</b><span>Cada pessoa tem 1 corte, 1 barba com sobrancelha e 1 higienização gratuitos. Serviços a mais no mesmo dia são opcionais: R$147 (corte ou barba) e R$37 (higienização), pagos na barbearia.</span></div></li>
+      <li><div><b>Um atendimento gratuito por visita</b><span>Cada pessoa tem 1 corte com sobrancelha, 1 barba com sobrancelha e 1 higienização gratuitos. Serviços a mais no mesmo dia são opcionais: R$147 (corte ou barba) e R$37 (higienização), pagos na barbearia.</span></div></li>
       <li><div><b>Enquanto durarem as 500 vagas</b><span>O contador mostra quantas pessoas ainda podem entrar na campanha. Quem já entrou pode agendar os outros serviços enquanto houver horário na agenda.</span></div></li>
       <li><div><b>Seus dados</b><span>Usamos nome, WhatsApp e comprovante só para confirmar e organizar seu atendimento. Você pode pedir a exclusão a qualquer momento.</span></div></li>
     </ol>
@@ -349,7 +349,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 {
 const C = window.CAMPANHA, A = window.API;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const SERV = { corte: "Corte", barba: "Barba + sobrancelha", higienizacao: "Higienização capilar" };
+const SERV = { corte: "Corte + sobrancelha", barba: "Barba + sobrancelha", higienizacao: "Higienização capilar" };
 const brl = v => "R$" + v.toLocaleString("pt-BR");
 const MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const SEM = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
